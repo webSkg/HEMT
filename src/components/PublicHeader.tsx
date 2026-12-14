@@ -42,9 +42,6 @@ export default function PublicHeader() {
           <Image className="public-logo" src="/hemt-logo.png" alt="HEMT - Health and Educational Management Trust" width={280} height={70} priority />
         </Link>
         <nav id="primary-navigation" className={`public-nav ${open ? 'open' : ''}`} aria-label="Primary navigation">
-          <button className="close-menu" type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
-            <X size={22} />
-          </button>
           <Link href="/" onClick={() => setOpen(false)}>Home</Link>
           <Link href="/about" onClick={() => setOpen(false)}>About Us</Link>
           <Link href="/causes" onClick={() => setOpen(false)}>Our Causes</Link>
