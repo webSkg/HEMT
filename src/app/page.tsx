@@ -59,7 +59,7 @@ export default async function Home() {
 			<section className="stats-strip">
 				<div className="stats-grid">
 					<div className="stat-item">
-						<strong>{causes.length}</strong>
+						<strong>{causes?.length ?? "—"}</strong>
 						<span>Published causes</span>
 					</div>
 					<div className="stat-item">
@@ -88,7 +88,7 @@ export default async function Home() {
 					</Link>
 				</div>
 				<div className="campaign-grid">
-					{causes.length
+					{causes?.length
 						? causes.slice(0, 6).map((cause) => {
 								const target = Number(cause.targetAmount);
 								const raised = Number(cause.raisedAmount);
@@ -125,7 +125,7 @@ export default async function Home() {
 									</article>
 								);
 						  })
-						: "No published causes are available yet."}
+						: causes ? "No published causes are available yet." : "Causes could not be loaded. Please refresh the page."}
 				</div>
 			</section>
 

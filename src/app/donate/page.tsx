@@ -33,7 +33,8 @@ export default async function DonatePage() {
             </div>
           </div>
 
-          <DonationForm causes={causes.map((cause)=>({id:cause.id,title:cause.title}))}/>
+          {!causes && <p role="alert">Individual causes could not be loaded. Refresh the page to try again or donate to all causes.</p>}
+          <DonationForm causes={(causes ?? []).map((cause)=>({id:cause.id,title:cause.title}))}/>
         </div>
       </section>
     </main>
