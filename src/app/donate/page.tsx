@@ -3,7 +3,6 @@ import { getPublishedCauses } from "@/lib/site-data";
 import { Landmark, Users, LockKeyhole, Globe2 } from "lucide-react";
 import "./donate.css";
 
-export const instant = false;
 
 export default async function DonatePage() {
   const causes = await getPublishedCauses();

@@ -2,7 +2,6 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { getPublishedEvents } from "@/lib/site-data";
 
-export const instant = false;
 
 export default async function EventsPage() {
   const events = await getPublishedEvents();

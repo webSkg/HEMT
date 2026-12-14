@@ -1,7 +1,6 @@
 import PageHero from "@/components/PageHero";
 import { prisma } from "@/lib/prisma";
 
-export const instant = false;
 
 type PublicGallery = {
   id: string;

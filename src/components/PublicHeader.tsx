@@ -18,7 +18,7 @@ export default function PublicHeader() {
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
-    }; n
+    };
   }, []);
 
   useEffect(() => {

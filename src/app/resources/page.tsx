@@ -2,7 +2,6 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import { getPublishedResources } from "@/lib/site-data";
 
-export const instant = false;
 
 export default async function ResourcesPage() {
   const resources = await getPublishedResources();

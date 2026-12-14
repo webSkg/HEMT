@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ShieldCheck, Landmark, FileCheck2 } from "lucide-react";
 import { getPublishedCauses, getPublishedPrograms, getPublishedEvents } from "@/lib/site-data";
 
-export const instant = false;
 
 export default async function Home() {
 	const [causes, programs, events] = await Promise.all([

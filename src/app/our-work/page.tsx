@@ -2,7 +2,6 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
 
-export const instant = false;
 
 export default async function OurWorkPage() {
   const file = await fs.readFile(path.join(process.cwd(), "data", "site-content.json"), "utf8");

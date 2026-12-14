@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import { prisma } from "@/lib/prisma";
 
-export const instant = false;
 export default async function CauseDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   let cause = null;
