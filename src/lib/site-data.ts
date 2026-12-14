@@ -10,7 +10,9 @@ export async function getPublishedCauses() {
     });
   } catch (error) {
     console.error("Published causes query failed", {
-      code: error instanceof Error && "code" in error ? error.code : "unknown",
+      code: error instanceof Error
+        ? ("code" in error && error.code) || ("errorCode" in error && error.errorCode) || error.name
+        : "unknown",
     });
     return null;
   }
