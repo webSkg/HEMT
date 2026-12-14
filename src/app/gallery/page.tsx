@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import PageHero from "@/components/PageHero";
 import { prisma } from "@/lib/prisma";
 
@@ -18,6 +19,8 @@ type PublicGallery = {
 };
 
 export default async function GalleryPage() {
+  await connection();
+  let loadFailed = false;
   let galleries: PublicGallery[] = [];
   try {
     galleries = await prisma.gallery.findMany({
@@ -31,7 +34,10 @@ export default async function GalleryPage() {
       },
       orderBy: { createdAt: "desc" },
     });
-  } catch {}
+  } catch (error) {
+    loadFailed = true;
+    console.error("Public gallery query failed", error instanceof Error && "code" in error ? error.code : "unknown");
+  }
 
   const items = galleries.flatMap((gallery) =>
     gallery.items.map((item) => ({
@@ -48,6 +54,11 @@ export default async function GalleryPage() {
         title="Community moments and shared progress."
         description="Explore photographs and media from HEMT programmes, events, and community partnerships."
       />
+      {items.length === 0 && (
+        <section className="gallery-public-section">
+          <p>{loadFailed ? "The gallery could not be loaded. Please refresh the page." : "No photos or videos have been published yet."}</p>
+        </section>
+      )}
       {items.length > 0 && (
         <section className="gallery-public-section">
           <div className="gallery-public-grid">
