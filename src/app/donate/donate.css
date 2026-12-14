@@ -1,0 +1,37 @@
+.donate-page .donation-section{
+  background:linear-gradient(135deg,#f8f5ed 0%,#edf4ef 100%);
+  padding:52px 24px 72px;
+}
+.donate-page .donation-layout{
+  max-width:1240px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(460px,.78fr);
+  gap:44px;
+  align-items:start;
+}
+.donation-showcase{padding:10px 0 0}
+.donation-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.donation-badges span{display:flex;align-items:center;gap:7px;border:1px solid #dce9df;border-radius:999px;background:rgba(255,255,255,.88);padding:10px 13px;color:#315c48;font-size:12px;font-weight:800}
+.donation-showcase h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:64px;line-height:.98;letter-spacing:-.055em;color:#28323e}
+.donation-showcase h1 em{display:block;color:#008b55;font-style:normal}
+.donation-lead{max-width:610px;margin:22px 0 26px;color:#66766f;font-size:17px;line-height:1.7}
+.donation-photo{position:relative;height:300px;overflow:hidden;border-radius:24px;background:linear-gradient(145deg,#d7e8d2,#e9edcf);box-shadow:0 16px 45px rgba(23,54,44,.10)}
+.donation-photo:before{content:"HEMT";position:absolute;top:42px;right:70px;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:#e2aa4d;color:white;font-family:Georgia,serif;font-size:18px;font-weight:800;box-shadow:0 15px 35px rgba(190,137,48,.22)}
+.donation-photo-hill{position:absolute;border-radius:50%}
+.donation-photo-hill.one{width:430px;height:190px;left:-150px;bottom:-110px;background:#77a384;transform:rotate(7deg)}
+.donation-photo-hill.two{width:520px;height:220px;right:-210px;bottom:-145px;background:#315c48;transform:rotate(-10deg)}
+.donation-photo-mark{position:absolute;z-index:3;left:18px;bottom:18px;border:1px solid rgba(255,255,255,.7);border-radius:12px;background:rgba(255,255,255,.88);padding:12px 14px;color:#17362c}
+.donation-photo-mark span,.donation-photo-mark strong{display:block}.donation-photo-mark span{color:#9b7138;font-size:10px;font-weight:900;letter-spacing:.12em}.donation-photo-mark strong{margin-top:4px;font-family:Georgia,serif;font-size:15px}
+.donation-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.donation-stats>div{min-height:88px;border:1px solid #e2e8e2;border-radius:12px;background:white;padding:12px;text-align:center}.stat-icon{width:34px;height:34px;margin:0 auto 5px;border-radius:50%;display:grid;place-items:center;background:#edf5ef;color:#008b55}.donation-stats strong,.donation-stats small{display:block}.donation-stats strong{font-family:Georgia,serif;font-size:17px}.donation-stats small{margin-top:3px;color:#718178;font-size:10.5px}
+.donation-form{position:relative;border:1px solid #dce6df;border-radius:24px;background:white;padding:28px;box-shadow:0 22px 65px rgba(23,54,44,.11)}
+.donation-form-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.donation-kicker{margin:0 0 3px;color:#9b7138;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.donation-form-head h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:25px}.secure-badge{display:flex;align-items:center;gap:5px;border-radius:999px;background:#edf5ef;color:#315c48;padding:8px 10px;font-size:11px;font-weight:850}
+.donation-step{margin-top:12px}.step-heading{display:flex;align-items:center;gap:8px;margin-bottom:10px}.step-heading>span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff1e7;color:#c65f2d;font-size:11px;font-weight:900}.step-heading strong{font-size:13px}.step-heading small{color:#718178;font-size:11px}
+.cause-chips{display:flex;flex-wrap:wrap;gap:8px}.cause-chips button{height:38px;border:1px solid #dfe6e1;border-radius:999px;background:white;padding:0 12px;display:flex;align-items:center;gap:6px;color:#4d6258;font-size:12px;font-weight:800;cursor:pointer}.cause-chips button.selected{border-color:#79af91;background:#edf6ef;color:#17362c}
+.gift-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gift-amounts button{min-height:74px;border:1px solid #dfe6e1;border-radius:12px;background:white;color:#17362c;cursor:pointer}.gift-amounts button.selected{border-color:#f09a68;background:#fffaf6}.gift-amounts b{display:flex;justify-content:center;align-items:center;gap:4px;font-size:15px}.gift-amounts b svg{color:#f29a67}.gift-amounts small{display:block;margin-top:6px;color:#718178;font-size:10.5px}
+.custom-amount{height:50px;margin-top:10px;border:1px solid #dfe6e1;border-radius:10px;display:flex;align-items:center;overflow:hidden}.custom-amount span{padding:0 12px;color:#61736a;font-size:12px;font-weight:800}.custom-amount input{min-width:0;flex:1;border:0!important;border-left:1px solid #edf1ed!important;border-radius:0!important;padding:12px!important;background:white!important;outline:none}
+.donor-details{margin-top:14px;border-top:1px solid #edf1ed;padding-top:12px}.donor-details summary{cursor:pointer;color:#315c48;font-size:12px;font-weight:850}.donor-details summary span{float:right;color:#718178;font-size:10.5px}.donor-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.donor-fields label{display:flex;flex-direction:column;gap:6px;color:#63766d;font-size:11px;font-weight:800}.donor-fields label:last-child{grid-column:1/-1}.donor-fields input,.donor-fields textarea{width:100%;border:1px solid #dfe6e1;border-radius:8px;padding:10px;outline:none}.donor-fields textarea{min-height:66px;resize:vertical}
+.checkbox-label{display:flex!important;align-items:flex-start!important;gap:8px;margin:12px 0!important;color:#63766d;font-size:11.5px;line-height:1.45}.checkbox-label input{margin-top:2px}.tax-notice{display:flex;gap:10px;border:1px solid #dbe8df;border-radius:10px;background:#f4f8f5;padding:12px;color:#315c48}.tax-notice strong{font-size:12px}.tax-notice p{margin:4px 0 0;font-size:10.5px;line-height:1.5}.consent-label a{text-decoration:underline}.donation-submit{width:100%;min-height:52px;border:0;border-radius:999px;background:#17362c;color:white!important;display:flex!important;align-items:center;justify-content:center;gap:8px;font-weight:850;cursor:pointer}.donation-submit:disabled{opacity:.55;cursor:not-allowed}.form-message{margin:10px 0 0;border-radius:8px;background:#f4f7f2;padding:9px;color:#315c48;font-size:11.5px}.payment-trust{display:flex;align-items:flex-start;gap:7px;margin-top:12px;color:#718178;font-size:10.5px;line-height:1.45}
+@media(max-width:980px){.donate-page .donation-layout{grid-template-columns:1fr}.donation-showcase{max-width:none}.donation-photo{height:340px}.donate-page .donation-form{max-width:680px;width:100%;margin:auto}.donation-badges{margin-bottom:20px}}
+@media(max-width:620px){.donate-page .donation-section{padding:28px 14px 48px}.donation-showcase h1{font-size:43px}.donation-lead{font-size:15px}.donation-badges span:last-child{display:none}.donation-photo{height:250px}.donation-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.donation-stats>div{padding:8px 4px}.donation-stats small{line-height:1.25}.donation-form{padding:20px 14px!important;border-radius:18px}.gift-amounts{grid-template-columns:1fr 1fr}.gift-amounts button{min-height:66px}.donor-fields{grid-template-columns:1fr}.donor-fields label:last-child{grid-column:auto}.donation-form-head h2{font-size:21px}.cause-chips{gap:6px}.cause-chips button{height:36px;padding:0 10px}.donor-details summary span{display:none}}

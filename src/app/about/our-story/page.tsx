@@ -1,0 +1,2 @@
+import PageHero from "@/components/PageHero";
+export default function Page(){return <main><PageHero eyebrow="Our Story" title="A purpose-led journey of community partnership." description="HEMT began with a commitment to practical education, health access, and livelihood opportunity."/><section className="content-section"><article className="content-card"><p>Our story is shaped by listening to communities, collaborating with local partners, and building programmes that respond to real and lasting needs.</p></article></section></main>}

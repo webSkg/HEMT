@@ -1,0 +1,5 @@
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { getAdminSession } from "@/lib/admin-auth";
+export async function PATCH(request:NextRequest,{params}:{params:Promise<{id:string}>}){if(!await getAdminSession(request))return NextResponse.json({error:"Unauthorized"},{status:401});const {id}=await params;const body=await request.json().catch(()=>null);if(!["NEW","READ","RESPONDED","ARCHIVED"].includes(body?.status))return NextResponse.json({error:"Invalid status"},{status:400});return NextResponse.json(await prisma.contactMessage.update({where:{id},data:{status:body.status}}));}
+export async function DELETE(request:NextRequest,{params}:{params:Promise<{id:string}>}){if(!await getAdminSession(request))return NextResponse.json({error:"Unauthorized"},{status:401});const {id}=await params;await prisma.contactMessage.delete({where:{id}});return NextResponse.json({deleted:true});}

@@ -1,0 +1,2 @@
+import PageHero from "@/components/PageHero";
+export default function Page(){return <main><PageHero eyebrow="Legal" title="Terms & Conditions" description="Terms governing use of the HEMT website and donation services."/><section className="content-section"><article className="content-card"><p>Website users agree to use HEMT services lawfully and provide accurate information. HEMT reserves the right to maintain, update, or restrict services for security and compliance.</p></article></section></main>}

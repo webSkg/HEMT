@@ -1,0 +1,5 @@
+[
+  { "id": "DON-1048", "name": "Anita Rao", "email": "anita@example.com", "amount": 5000, "program": "Education", "status": "PAID", "date": "2026-12-10" },
+  { "id": "DON-1047", "name": "Rohan Mehta", "email": "rohan@example.com", "amount": 2500, "program": "Health", "status": "PAID", "date": "2026-12-09" },
+  { "id": "DON-1046", "name": "Priya Shah", "email": "priya@example.com", "amount": 1000, "program": "Livelihoods", "status": "PENDING", "date": "2026-12-08" }
+]

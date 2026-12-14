@@ -1,0 +1,134 @@
+{
+  "home": {
+    "eyebrow": "Together,possibility grows",
+    "headline": "Creating dignity through lasting change.",
+    "intro": "HEMT works alongside communities to expand access to education, health, and meaningful livelihoods.",
+    "workTitle": "Programs with people, not for people.",
+    "impactTitle": "Measured in stronger communities.",
+    "donateTitle": "Be part of the change."
+  },
+  "programs": [
+    {
+      "title": "Education",
+      "text": "Learning support, school supplies, and pathways to opportunity.",
+      "detail": "We partner with local schools and families to help children stay in learning, access resources, and build confidence for the future."
+    },
+    {
+      "title": "Health",
+      "text": "Community screenings and essential care for underserved families.",
+      "detail": "Accessible health camps and awareness initiatives help families make informed decisions and reach timely care."
+    },
+    {
+      "title": "Livelihoods",
+      "text": "Practical training and tools that help people build resilient futures.",
+      "detail": "Skills development, mentorship, and enterprise support help individuals create stable and dignified sources of income."
+    }
+  ],
+  "pages": {
+    "about-us": {
+      "eyebrow": "About Us",
+      "title": "Humanity, purpose, and possibility.",
+      "intro": "Health and Educational Management Trust brings people together to create practical and dignified pathways toward opportunity.",
+      "body": "HEMT works in partnership with communities to strengthen access to education, essential health support, and sustainable livelihoods.",
+      "highlight": "Community-led action with long-term accountability."
+    },
+    "mission-vision": {
+      "eyebrow": "Mission & Vision",
+      "title": "A future where dignity and opportunity belong to everyone.",
+      "intro": "Our mission is to listen to communities and support locally meaningful solutions.",
+      "body": "Our vision is a society where every family can access learning, health support, livelihood opportunities, and a fair chance to thrive.",
+      "highlight": "Listen. Build. Account. Grow."
+    },
+    "our-team": {
+      "eyebrow": "Our Team",
+      "title": "People committed to lasting change.",
+      "intro": "HEMT brings together trustees, volunteers, educators, health partners, and community representatives.",
+      "body": "Our teams collaborate across regions to design practical programmes, maintain transparent reporting, and keep communities at the centre of every decision.",
+      "highlight": "Local leadership is our strongest resource."
+    },
+    "our-causes": {
+      "eyebrow": "Our Causes",
+      "title": "Support the needs that shape stronger communities.",
+      "intro": "Explore the essential causes HEMT advances alongside families and local partners.",
+      "body": "Your support can help provide learning resources, improve health access, and equip individuals with practical skills for stable livelihoods.",
+      "highlight": "Education, health, livelihoods, dignity."
+    },
+    "our-program": {
+      "eyebrow": "Our Program",
+      "title": "Connected programmes, practical outcomes.",
+      "intro": "HEMT designs programmes around the everyday priorities of underserved communities.",
+      "body": "Our approach combines local partnership, careful planning, community participation, and transparent review.",
+      "highlight": "Three programmes. One commitment to lasting change."
+    },
+    "education": {
+      "eyebrow": "Education Programme",
+      "title": "Help every learner move forward.",
+      "intro": "We support learning access through school partnerships, learning resources, mentorship, and student assistance.",
+      "body": "Programme activities are shaped with schools and families to help children remain engaged and build confidence.",
+      "highlight": "Learning opens doors to opportunity."
+    },
+    "health": {
+      "eyebrow": "Health Programme",
+      "title": "Essential care begins with access.",
+      "intro": "HEMT supports community health awareness, screening initiatives, and access to trusted local care.",
+      "body": "Families receive practical information and referrals while community partners improve the reach of preventive health services.",
+      "highlight": "Healthy communities can plan and prosper."
+    },
+    "livelihoods": {
+      "eyebrow": "Livelihood Programme",
+      "title": "Build skills. Build stability. Build futures.",
+      "intro": "We support practical training, mentoring, and enterprise development for individuals seeking dependable opportunities.",
+      "body": "Local skills programmes combine preparation, guidance, and connections to help participants pursue dignified work.",
+      "highlight": "Opportunity should lead to self-reliance."
+    },
+    "events": {
+      "eyebrow": "Events",
+      "title": "Join moments of action and community.",
+      "intro": "HEMT events bring supporters, partners, volunteers, and community leaders together around shared goals.",
+      "body": "Discover upcoming activities, learning sessions, fundraisers, and community events.",
+      "highlight": "Every gathering can become a step toward progress."
+    },
+    "upcoming-events": {
+      "eyebrow": "Upcoming Events",
+      "title": "What is coming next.",
+      "intro": "Meet our teams and partners at upcoming community activities, awareness sessions, and fundraising events.",
+      "body": "Event schedules and participation details are updated here as programmes are confirmed.",
+      "highlight": "Check back for new dates and locations."
+    },
+    "past-events": {
+      "eyebrow": "Past Events",
+      "title": "Progress we have worked for together.",
+      "intro": "Review a record of community engagements and initiatives delivered by HEMT and our partners.",
+      "body": "Past events reflect the participation, local leadership, and shared learning that guide our future work.",
+      "highlight": "Every event contributes to the next step."
+    },
+    "resources": {
+      "eyebrow": "Resources",
+      "title": "Useful information and transparent updates.",
+      "intro": "Find programme information, annual reports, governance documents, and ways to work with HEMT.",
+      "body": "Resources are prepared to help supporters, partners, and communities understand our work and accountability.",
+      "highlight": "Clear information builds trust."
+    },
+    "contact-us": {
+      "eyebrow": "Contact Us",
+      "title": "Start a conversation with HEMT.",
+      "intro": "Contact us to learn about programmes, partnerships, volunteering, or ways to support community initiatives.",
+      "body": "Email: contact@hemt.org · Phone: +91 00000 00000 · Address: HEMT Community Office",
+      "highlight": "We welcome thoughtful questions and collaborative ideas."
+    },
+    "gallery": {
+      "eyebrow": "Gallery",
+      "title": "Community stories through shared moments.",
+      "intro": "Explore moments from education, health, livelihood, and community engagement activities.",
+      "body": "Gallery updates will feature programme visits, volunteer activities, partner events, and community celebrations.",
+      "highlight": "People are at the heart of every image."
+    },
+    "donate": {
+      "eyebrow": "Donate Now",
+      "title": "Give with purpose. Change with care.",
+      "intro": "Your contribution supports education, health access, and livelihood opportunities selected with community partners.",
+      "body": "Choose a programme and contribution amount using the secure donation form.",
+      "highlight": "Small acts can open lasting possibilities."
+    }
+  }
+}

@@ -1,0 +1,382 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  CONTENT_MANAGER
+  FINANCE_MANAGER
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum CauseStatus {
+  ACTIVE
+  COMPLETED
+  PAUSED
+}
+
+enum DonationStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum EventStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+  CANCELLED
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  RESPONDED
+  ARCHIVED
+}
+
+model AdminUser {
+  id           String       @id @default(cuid())
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         AdminRole    @default(ADMIN)
+  active       Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  permissions  Permission[]
+  auditLogs    AuditLog[]
+
+  @@index([role, active])
+}
+
+model Permission {
+  id          String    @id @default(cuid())
+  key         String
+  description String?
+  adminId     String
+  admin       AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@unique([adminId, key])
+}
+
+model Page {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String?
+  content        String        @default("")
+  status         PublishStatus @default(DRAFT)
+  seoTitle       String?
+  seoDescription String?
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  sections       PageSection[]
+
+  @@index([status, deletedAt])
+}
+
+model PageSection {
+  id        String  @id @default(cuid())
+  pageId    String
+  page      Page    @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type      String
+  title     String?
+  subtitle  String?
+  content   String?
+  imageUrl  String?
+  settings  Json    @default("{}")
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+
+  @@index([pageId, sortOrder])
+}
+
+model NavigationItem {
+  id        String           @id @default(cuid())
+  label     String
+  href      String
+  parentId  String?
+  parent    NavigationItem?  @relation("NavigationChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  children  NavigationItem[] @relation("NavigationChildren")
+  sortOrder Int              @default(0)
+  active    Boolean          @default(true)
+
+  @@index([parentId, sortOrder])
+}
+
+model FooterSection {
+  id        String  @id @default(cuid())
+  title     String
+  content   String
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Cause {
+  id            String        @id @default(cuid())
+  title         String
+  slug          String        @unique
+  description   String
+  content       String        @default("")
+  featuredImage String?
+  targetAmount  Decimal       @db.Decimal(12, 2)
+  raisedAmount  Decimal       @default(0) @db.Decimal(12, 2)
+  beneficiaries Int           @default(0)
+  location      String?
+  status        CauseStatus   @default(ACTIVE)
+  publishStatus PublishStatus @default(DRAFT)
+  deletedAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  donations     Donation[]
+  gallery       GalleryItem[]
+
+  @@index([publishStatus, status, deletedAt])
+}
+
+model Program {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  description    String
+  objectives     String        @default("")
+  activities     String        @default("")
+  targetAudience String?
+  location       String?
+  imageUrl       String?
+  outcomes       String        @default("")
+  impactStats    Json          @default("{}")
+  publishStatus  PublishStatus @default(DRAFT)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([publishStatus, deletedAt])
+}
+
+model Event {
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  description     String
+  content         String        @default("")
+  startAt         DateTime
+  endAt           DateTime?
+  location        String?
+  registrationUrl String?
+  featuredImage   String?
+  status          EventStatus   @default(UPCOMING)
+  publishStatus   PublishStatus @default(DRAFT)
+  deletedAt       DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, startAt, publishStatus])
+}
+
+model Resource {
+  id            String        @id @default(cuid())
+  title         String
+  slug          String        @unique
+  type          String
+  excerpt       String?
+  content       String        @default("")
+  documentUrl   String?
+  featuredImage String?
+  publishStatus PublishStatus @default(DRAFT)
+  deletedAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([type, publishStatus, deletedAt])
+}
+
+model Gallery {
+  id            String        @id @default(cuid())
+  title         String
+  slug          String        @unique
+  description   String?
+  publishStatus PublishStatus @default(DRAFT)
+  deletedAt     DateTime?
+  createdAt     DateTime      @default(now())
+  items         GalleryItem[]
+
+  @@index([publishStatus, deletedAt])
+}
+
+model GalleryItem {
+  id           String    @id @default(cuid())
+  galleryId    String?
+  gallery      Gallery?  @relation(fields: [galleryId], references: [id], onDelete: SetNull)
+  causeId      String?
+  cause        Cause?    @relation(fields: [causeId], references: [id], onDelete: SetNull)
+  type         String    @default("IMAGE")
+  title        String?
+  url          String
+  thumbnailUrl String?
+  altText      String?
+  sortOrder    Int       @default(0)
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([galleryId, sortOrder])
+  @@index([causeId])
+}
+
+model Donor {
+  id        String     @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  anonymous Boolean    @default(false)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  donations Donation[]
+
+  @@unique([email, phone])
+  @@index([email])
+}
+
+model Donation {
+  id                String         @id @default(cuid())
+  donorId           String?
+  donor             Donor?         @relation(fields: [donorId], references: [id], onDelete: SetNull)
+  causeId           String?
+  cause             Cause?         @relation(fields: [causeId], references: [id], onDelete: SetNull)
+  donorName         String
+  donorEmail        String?
+  donorPhone        String?
+  anonymous         Boolean        @default(false)
+  dedication        String?
+  amountPaise       Int
+  currency          String         @default("INR")
+  status            DonationStatus @default(PENDING)
+  razorpayOrderId   String?        @unique
+  razorpayPaymentId String?        @unique
+  razorpaySignature String?
+  failureReason     String?
+  receiptNumber     String?        @unique
+  deletedAt         DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  payments          Payment[]
+
+  @@index([status, createdAt])
+  @@index([donorEmail])
+  @@index([causeId, status])
+}
+
+model Payment {
+  id              String         @id @default(cuid())
+  donationId      String
+  donation        Donation       @relation(fields: [donationId], references: [id], onDelete: Cascade)
+  provider        String         @default("razorpay")
+  providerEventId String?
+  status          DonationStatus @default(PENDING)
+  amountPaise     Int
+  currency        String         @default("INR")
+  signatureValid  Boolean        @default(false)
+  webhookVerified Boolean        @default(false)
+  rawPayload      Json?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@unique([provider, providerEventId])
+  @@index([donationId, status])
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  status    MessageStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Media {
+  id           String    @id @default(cuid())
+  publicId     String    @unique
+  url          String
+  secureUrl    String
+  format       String?
+  resourceType String
+  bytes        Int
+  altText      String?
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([resourceType, deletedAt])
+}
+
+model Testimonial {
+  id        String    @id @default(cuid())
+  name      String
+  role      String?
+  quote     String
+  imageUrl  String?
+  active    Boolean   @default(true)
+  sortOrder Int       @default(0)
+  deletedAt DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model Partner {
+  id         String    @id @default(cuid())
+  name       String
+  logoUrl    String?
+  websiteUrl String?
+  active     Boolean   @default(true)
+  sortOrder  Int       @default(0)
+  deletedAt  DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id         String     @id @default(cuid())
+  adminId    String?
+  admin      AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime   @default(now())
+
+  @@index([entityType, entityId])
+  @@index([adminId, createdAt])
+}
