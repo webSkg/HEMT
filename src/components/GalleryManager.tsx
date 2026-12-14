@@ -11,11 +11,12 @@ export default function GalleryManager({galleries,causes,onChanged}:{galleries:G
   const [editing,setEditing]=useState<(Gallery & {deletedItemIds:string[]})|null>(null);
   const [busy,setBusy]=useState(false);
   const [uploading,setUploading]=useState(false);
+  const [manualSlug, setManualSlug] = useState(false);
   const [message,setMessage]=useState("");
   const fileRef=useRef<HTMLInputElement>(null);
 
-  function startNew(){setEditing({id:"",title:"",slug:"",description:"",publishStatus:"PUBLISHED",items:[],deletedItemIds:[]});setOpen(true);setMessage("");}
-  function edit(gallery:Gallery){setEditing({...gallery,deletedItemIds:[]});setOpen(true);setMessage("");}
+  function startNew(){setManualSlug(false);setEditing({id:"",title:"",slug:"",description:"",publishStatus:"PUBLISHED",items:[],deletedItemIds:[]});setOpen(true);setMessage("");}
+  function edit(gallery:Gallery){setManualSlug(true);setEditing({...gallery,deletedItemIds:[]});setOpen(true);setMessage("");}
 
   async function uploadFile(file:File){if(!editing)return;setUploading(true);setMessage("");const form=new FormData();form.append("file",file);form.append("altText",editing.title||file.name);const response=await fetch("/api/admin/media/upload",{method:"POST",body:form});const result=await response.json().catch(()=>null);if(response.ok&&result?.media){const item:GalleryItem={title:file.name.replace(/\.[^.]+$/,"").replace(/[-_]/g," "),url:result.media.secureUrl||result.media.url,thumbnailUrl:result.media.secureUrl||result.media.url,altText:result.media.altText||editing.title||file.name,type:"IMAGE",causeId:"",sortOrder:editing.items.length};setEditing({...editing,items:[...editing.items,item]});}else setMessage(result?.error||"Photo upload failed.");setUploading(false);}
 
@@ -27,8 +28,8 @@ export default function GalleryManager({galleries,causes,onChanged}:{galleries:G
     <div className="cms-toolbar"><div><p className="eyebrow">Website media</p><h2>Photo Galleries</h2></div><button type="button" className="button-primary" onClick={startNew}>+ Add Gallery</button></div>
     {open&&editing&&<form className="cms-form gallery-form" onSubmit={save}>
       <div className="cms-form-grid">
-        <label>Gallery title<input value={editing.title} onChange={e=>setEditing({...editing,title:e.target.value,slug:editing.slug||e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")})} required /></label>
-        <label>Slug<input value={editing.slug} onChange={e=>setEditing({...editing,slug:e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")})} required /></label>
+        <label>Gallery title<input value={editing.title} onChange={e=>setEditing({...editing,title:e.target.value,slug:manualSlug ? editing.slug : e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")})} required /></label>
+        <label>Slug<input value={editing.slug} onChange={e=>{setManualSlug(true);setEditing({...editing,slug:e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,"-")});}} required /></label>
         <label>Visibility<select value={editing.publishStatus} onChange={e=>setEditing({...editing,publishStatus:e.target.value as Gallery["publishStatus"]})}><option>DRAFT</option><option>PUBLISHED</option><option>ARCHIVED</option></select></label>
       </div>
       <label>Gallery description<textarea value={editing.description||""} onChange={e=>setEditing({...editing,description:e.target.value})}/></label>
