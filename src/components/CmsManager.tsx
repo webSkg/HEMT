@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Kind="causes"|"programs"|"events"|"resources";
 type RecordItem=Record<string,unknown> & {id:string;title:string;publishStatus:string};
@@ -9,10 +9,18 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
   const [editing,setEditing]=useState<RecordItem|null>(null);
   const [open,setOpen]=useState(false);
   const [busy,setBusy]=useState(false);
+  const [uploading,setUploading]=useState(false);
   const [message,setMessage]=useState("");
+  const documentInput=useRef<HTMLInputElement>(null);
 
   const labels={causes:"Cause",programs:"Program",events:"Event",resources:"Resource"};
   function startNew(){setEditing(defaultRecord(kind));setOpen(true);setMessage("");}
+
+  async function uploadResourceFile(file:File){
+    setUploading(true);setMessage("");const form=new FormData();form.append("file",file);form.append("altText",String(editing?.title||file.name));
+    const response=await fetch("/api/admin/media/upload-public",{method:"POST",body:form});const result=await response.json().catch(()=>null);
+    if(response.ok&&result?.media?.secureUrl)setEditing(current=>current?{...current,documentUrl:result.media.secureUrl}:current);else setMessage(result?.error||"Document upload failed.");setUploading(false);
+  }
 
   async function save(event:React.FormEvent){event.preventDefault();if(!editing)return;setBusy(true);setMessage("");
     const method=editing.id?"PUT":"POST";
@@ -48,8 +56,9 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
         )}
         {kind === "resources" && (
           <>
-            <label>Type<input value={String(editing.type||"")} onChange={e=>setEditing({...editing,type:e.target.value})} required /></label>
+            <label>Type<select value={String(editing.type||"NGO_DOCUMENT")} onChange={e=>setEditing({...editing,type:e.target.value})}><option value="NGO_DOCUMENT">NGO supporting document</option><option value="REPORT">Report</option><option value="POLICY">Policy</option><option value="GUIDE">Guide</option></select></label>
             <label>Document URL<input value={String(editing.documentUrl||"")} onChange={e=>setEditing({...editing,documentUrl:e.target.value})} /></label>
+            <div className="document-upload-control"><input ref={documentInput} type="file" accept="application/pdf,image/jpeg,image/png,image/webp" onChange={e=>{const file=e.target.files?.[0];if(file)void uploadResourceFile(file);e.currentTarget.value="";}}/><button type="button" className="cms-button" onClick={()=>documentInput.current?.click()} disabled={uploading}>{uploading?"Uploading…":editing.documentUrl?"Replace document file":"Upload PDF or image"}</button>{Boolean(editing.documentUrl)&&<a href={String(editing.documentUrl)} target="_blank" rel="noreferrer">Open uploaded file ↗</a>}</div>
           </>
         )}
         {kind === "programs" && (
@@ -62,13 +71,13 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
       <label>Description<textarea value={String(editing.description||editing.excerpt||"")} onChange={e=>setEditing({...editing,description:e.target.value,excerpt:e.target.value})} required={kind!=="resources"}/></label>
       <label>Full content<textarea className="cms-content" value={String(editing.content||"")} onChange={e=>setEditing({...editing,content:e.target.value})}/></label>
       {message&&<p className="admin-error">{message}</p>}
-      <div className="cms-actions"><button type="submit" className="button-primary" disabled={busy}>{busy?"Saving…":"Save"}</button><button type="button" className="cms-button secondary" onClick={()=>setOpen(false)}>Cancel</button></div>
+      <div className="cms-actions"><button type="submit" className="button-primary" disabled={busy||uploading}>{busy?"Saving…":"Save"}</button><button type="button" className="cms-button secondary" onClick={()=>setOpen(false)}>Cancel</button></div>
     </form>}
     <div className="table-wrap"><table><thead><tr><th>{labels[kind]}</th><th>Status</th><th>Visibility</th><th>Actions</th></tr></thead><tbody>{records.map(record=><tr key={record.id}><td><strong>{record.title}</strong><small>{String(record.location||record.type||record.slug||"")}</small></td><td>{String(record.status||"—")}</td><td><span className={`status ${String(record.publishStatus).toLowerCase()}`}>{record.publishStatus}</span></td><td><div className="cms-row-actions"><button type="button" onClick={()=>{setEditing({...record});setOpen(true);setMessage("");}}>Edit</button><button type="button" className="danger" onClick={()=>remove(record)}>Delete</button></div></td></tr>)}</tbody></table></div>
   </div>;
 }
 
-function defaultRecord(kind:Kind):RecordItem{return {id:"",title:"",slug:"",description:"",publishStatus:"PUBLISHED",...(kind==="causes"?{status:"ACTIVE",targetAmount:500000}:kind==="events"?{status:"UPCOMING",startAt:"",location:"",registrationUrl:""}:kind==="resources"?{type:"REPORT",excerpt:"",documentUrl:""}:{location:"",objectives:"",activities:"",outcomes:""})};}
+function defaultRecord(kind:Kind):RecordItem{return {id:"",title:"",slug:"",description:"",publishStatus:"PUBLISHED",...(kind==="causes"?{status:"ACTIVE",targetAmount:500000}:kind==="events"?{status:"UPCOMING",startAt:"",location:"",registrationUrl:""}:kind==="resources"?{type:"NGO_DOCUMENT",excerpt:"",documentUrl:""}:{location:"",objectives:"",activities:"",outcomes:""})};}
 function normalize(kind:Kind,payload:Record<string,unknown>){
   if(kind=== "resources") payload.description=payload.description||payload.excerpt||"";
   if(kind=== "causes") {

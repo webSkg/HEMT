@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { createAdminToken } from "@/lib/admin-auth";
 
 const loginSchema = z.object({
-  email: z.email(),
+  email: z.email().transform((email) => email.trim().toLowerCase()),
   password: z.string().min(8),
 });
 
@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const admin = await prisma.adminUser.findUnique({
-      where: { email: parsed.data.email.toLowerCase() },
+      where: { email: parsed.data.email },
     });
 
     if (!admin?.active || !(await bcrypt.compare(parsed.data.password, admin.passwordHash))) {

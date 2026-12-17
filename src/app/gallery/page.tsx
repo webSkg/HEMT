@@ -1,4 +1,5 @@
 import PageHero from "@/components/PageHero";
+import PublicGalleryGrid from "@/components/PublicGalleryGrid";
 import { prisma } from "@/lib/prisma";
 
 
@@ -50,31 +51,7 @@ export default async function GalleryPage() {
       />
       {items.length > 0 && (
         <section className="gallery-public-section">
-          <div className="gallery-public-grid">
-            {items.map((item) => (
-              <article className="gallery-public-card" key={item.id}>
-                {item.url && (
-                  <div className="gallery-public-image">
-                    {item.type === "VIDEO" ? (
-                      <video src={item.url} controls />
-                    ) : (
-                      <img
-                        src={item.thumbnailUrl || item.url}
-                        alt={item.altText || item.title || "HEMT gallery"}
-                      />
-                    )}
-                  </div>
-                )}
-                <div className="gallery-public-copy">
-                  <p>{item.cause?.title || item.galleryTitle}</p>
-                  <h3>{item.title || "HEMT activity"}</h3>
-                  {item.galleryDescription && (
-                    <span>{item.galleryDescription}</span>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          <PublicGalleryGrid items={items} />
         </section>
       )}
     </main>

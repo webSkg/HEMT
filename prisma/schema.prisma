@@ -239,6 +239,41 @@ model GalleryItem {
   @@index([causeId])
 }
 
+model TeamMember {
+  id          String        @id @default(cuid())
+  name        String
+  role        String
+  description String        @default("")
+  imageUrl    String?
+  group       String        @default("TEAM")
+  sortOrder   Int           @default(0)
+  publishStatus PublishStatus @default(DRAFT)
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([group, publishStatus, deletedAt, sortOrder])
+}
+
+model SuccessStory {
+  id               String        @id @default(cuid())
+  name             String
+  fatherName       String?
+  address          String?
+  illness          String
+  treatmentStatus  String
+  summary          String        @default("")
+  imageUrl         String?
+  detailPdfUrl     String?
+  consentConfirmed Boolean       @default(false)
+  publishStatus    PublishStatus @default(DRAFT)
+  deletedAt        DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@index([publishStatus, deletedAt, createdAt])
+}
+
 model Donor {
   id        String     @id @default(cuid())
   name      String

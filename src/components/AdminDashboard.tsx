@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import CmsManager from "./CmsManager";
 import GalleryManager from "./GalleryManager";
+import TeamManager from "./TeamManager";
+import SuccessStoriesManager from "./SuccessStoriesManager";
 
 type Donation = { id:string; name:string; email:string; amount:number; program:string; status:string; date:string };
 type Content = {
@@ -10,6 +12,8 @@ type Content = {
   programs: Array<{title:string;text:string;detail:string}>;
   pages: Record<string, Record<string,string>>;
 };
+type TeamMember = {id:string;name:string;role:string;description:string;imageUrl:string|null;group:"TEAM"|"BOARD";sortOrder:number;publishStatus:"DRAFT"|"PUBLISHED"|"ARCHIVED"};
+type SuccessStory = {id:string;name:string;fatherName:string|null;address:string|null;illness:string;treatmentStatus:"TREATED"|"TREATMENT_ONGOING"|"OTHER";summary:string;imageUrl:string|null;detailPdfUrl:string|null;consentConfirmed:boolean;publishStatus:"DRAFT"|"PUBLISHED"|"ARCHIVED"};
 
 export default function AdminDashboard() {
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
@@ -30,6 +34,8 @@ export default function AdminDashboard() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [galleries,setGalleries]=useState<Array<{id:string;title:string;slug:string;description?:string|null;publishStatus:"DRAFT"|"PUBLISHED"|"ARCHIVED";items:Array<{id?:string;title?:string;url:string;thumbnailUrl?:string;altText?:string;type:"IMAGE"|"VIDEO"|"DOCUMENT";causeId?:string|null;sortOrder:number}>}>>([]);
   const [galleryCauses,setGalleryCauses]=useState<Array<{id:string;title:string}>>([]);
+  const [teamMembers,setTeamMembers]=useState<TeamMember[]>([]);
+  const [successStories,setSuccessStories]=useState<SuccessStory[]>([]);
 
   useEffect(() => { fetch("/api/admin/session").then(r => r.json()).then(d => setAuthenticated(d.authenticated)); }, []);
 
@@ -42,6 +48,8 @@ export default function AdminDashboard() {
     fetch("/api/admin/events").then(r => r.json()).then((data) => setEvents(Array.isArray(data) ? data : []));
     fetch("/api/admin/resources").then(r => r.json()).then((data) => setResources(Array.isArray(data) ? data : []));
     fetch("/api/admin/messages").then(r => r.json()).then((data) => setMessages(Array.isArray(data) ? data : []));
+    fetch("/api/admin/team").then(r => r.json()).then((data) => setTeamMembers(Array.isArray(data) ? data : []));
+    fetch("/api/admin/success-stories").then(r => r.json()).then((data) => setSuccessStories(Array.isArray(data) ? data : []));
     fetch("/api/admin/galleries").then(r => r.json()).then((data) => setGalleries(Array.isArray(data) ? data : []));
     fetch("/api/admin/gallery").then(r=>r.json()).then(data=>{if(data?.galleries)setGalleries(data.galleries);if(Array.isArray(data?.causes))setGalleryCauses(data.causes);});
   }, [authenticated]);
@@ -113,6 +121,9 @@ export default function AdminDashboard() {
     if(Array.isArray(data?.causes))setGalleryCauses(data.causes);
   }
 
+  async function refreshTeam(){const response=await fetch("/api/admin/team");const data=await response.json().catch(()=>[]);if(Array.isArray(data))setTeamMembers(data)}
+  async function refreshSuccessStories(){const response=await fetch("/api/admin/success-stories");const data=await response.json().catch(()=>[]);if(Array.isArray(data))setSuccessStories(data)}
+
   if (authenticated === null) return <main className="admin-shell"><p>Checking session…</p></main>;
 
   if (!authenticated) return (
@@ -150,7 +161,9 @@ export default function AdminDashboard() {
         <button className={tab === "causes" ? "active" : ""} onClick={() => setTab("causes")} title="Causes"><span className="nav-icon" aria-hidden="true">♥</span><span className="nav-label">Causes</span></button>
         <button className={tab === "programs" ? "active" : ""} onClick={() => setTab("programs")} title="Programs"><span className="nav-icon" aria-hidden="true">▣</span><span className="nav-label">Programs</span></button>
         <button className={tab === "events" ? "active" : ""} onClick={() => setTab("events")} title="Events"><span className="nav-icon" aria-hidden="true">◷</span><span className="nav-label">Events</span></button>
+        <button className={tab === "success-stories" ? "active" : ""} onClick={() => setTab("success-stories")} title="Success stories"><span className="nav-icon" aria-hidden="true">✦</span><span className="nav-label">Success stories</span></button>
         <button className={tab === "resources" ? "active" : ""} onClick={() => setTab("resources")} title="Resources"><span className="nav-icon" aria-hidden="true">▤</span><span className="nav-label">Resources</span></button>
+        <button className={tab === "team" ? "active" : ""} onClick={() => setTab("team")} title="Team"><span className="nav-icon" aria-hidden="true">♙</span><span className="nav-label">Team / Board</span></button>
         <button className={tab === "messages" ? "active" : ""} onClick={() => setTab("messages")} title="Messages"><span className="nav-icon" aria-hidden="true">✉</span><span className="nav-label">Messages</span></button>
         <button className={tab === "gallery" ? "active" : ""} onClick={() => setTab("gallery")} title="Gallery"><span className="nav-icon" aria-hidden="true">🖼️</span><span className="nav-label">Gallery</span></button>
         <button className="logout" onClick={logout} title="Sign out"><span className="nav-icon" aria-hidden="true">↪</span><span className="nav-label">Sign out</span></button>
@@ -209,7 +222,9 @@ export default function AdminDashboard() {
         {tab === "causes" && <><div className="dashboard-heading"><div><p className="eyebrow">CMS</p><h1>Causes</h1></div></div><div className="dashboard-table-card"><CmsManager kind="causes" records={causes as unknown as Array<Record<string,unknown>&{id:string;title:string;publishStatus:string}>} onChanged={()=>refreshCms("causes")}/></div></>}
         {tab === "programs" && <><div className="dashboard-heading"><div><p className="eyebrow">CMS</p><h1>Programs</h1></div></div><div className="dashboard-table-card"><CmsManager kind="programs" records={programs as unknown as Array<Record<string,unknown>&{id:string;title:string;publishStatus:string}>} onChanged={()=>refreshCms("programs")}/></div></>}
         {tab === "events" && <><div className="dashboard-heading"><div><p className="eyebrow">CMS</p><h1>Events</h1></div></div><div className="dashboard-table-card"><CmsManager kind="events" records={events as unknown as Array<Record<string,unknown>&{id:string;title:string;publishStatus:string}>} onChanged={()=>refreshCms("events")}/></div></>}
+        {tab === "success-stories" && <><div className="dashboard-heading"><div><p className="eyebrow">CMS · consent required to publish</p><h1>Success stories</h1></div></div><div className="dashboard-table-card"><SuccessStoriesManager stories={successStories.map(story=>({...story,fatherName:story.fatherName||"",address:story.address||"",imageUrl:story.imageUrl||"",detailPdfUrl:story.detailPdfUrl||""}))} onChanged={refreshSuccessStories}/></div></>}
         {tab === "resources" && <><div className="dashboard-heading"><div><p className="eyebrow">CMS</p><h1>Resources</h1></div></div><div className="dashboard-table-card"><CmsManager kind="resources" records={resources as unknown as Array<Record<string,unknown>&{id:string;title:string;publishStatus:string}>} onChanged={()=>refreshCms("resources")}/></div></>}
+        {tab === "team" && <><div className="dashboard-heading"><div><p className="eyebrow">CMS</p><h1>Team and board</h1></div></div><div className="dashboard-table-card"><TeamManager members={teamMembers} onChanged={refreshTeam}/></div></>}
         {tab === "messages" && <><div className="dashboard-heading"><div><p className="eyebrow">Inbox</p><h1>Contact Messages</h1></div></div><div className="dashboard-table-card"><MessageTable messages={messages} onChanged={refreshMessages}/></div></>}
         {tab === "gallery" && <><div className="dashboard-heading"><div><p className="eyebrow">Website media</p><h1>Gallery</h1></div></div><div className="dashboard-table-card"><GalleryManager galleries={galleries} causes={galleryCauses} onChanged={refreshGalleries}/></div></>}
       </section>

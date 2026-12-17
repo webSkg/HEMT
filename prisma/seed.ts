@@ -5,14 +5,17 @@ async function main() {
   const email = process.env.ADMIN_SEED_EMAIL;
   const password = process.env.ADMIN_SEED_PASSWORD;
   if (!email || !password) throw new Error("Set ADMIN_SEED_EMAIL and ADMIN_SEED_PASSWORD before seeding.");
+  if (password.length < 16) throw new Error("ADMIN_SEED_PASSWORD must be at least 16 characters. Set a new, unique password before seeding.");
+  const normalizedEmail = email.trim().toLowerCase();
+  const passwordHash = await bcrypt.hash(password, 12);
 
   await prisma.adminUser.upsert({
-    where: { email },
-    update: {},
+    where: { email: normalizedEmail },
+    update: { passwordHash, active: true, role: "SUPER_ADMIN" },
     create: {
       name: "HEMT Super Administrator",
-      email,
-      passwordHash: await bcrypt.hash(password, 12),
+      email: normalizedEmail,
+      passwordHash,
       role: "SUPER_ADMIN",
     },
   });

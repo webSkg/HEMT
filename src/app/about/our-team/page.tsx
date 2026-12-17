@@ -1,2 +1,13 @@
 import PageHero from "@/components/PageHero";
-export default function Page(){return <main><PageHero eyebrow="Our Team" title="People committed to lasting change." description="Trustees, staff, volunteers, educators, health partners, and community representatives."/><section className="content-section"><div className="card-grid"><article className="content-card"><h2>Leadership</h2><p>Governance and strategic direction.</p></article><article className="content-card"><h2>Programme Team</h2><p>Education, health, and livelihood delivery.</p></article><article className="content-card"><h2>Community Partners</h2><p>Local leadership and on-the-ground insight.</p></article></div></section></main>}
+import TeamDirectory from "@/components/TeamDirectory";
+
+export default function OurTeamPage() {
+	return (
+		<main>
+			<PageHero eyebrow="Our Team" title="People committed to lasting change." description="Meet the people working alongside communities to expand access to education, health, and opportunity." />
+			<section className="gallery-public-section">
+				<TeamDirectory group="TEAM" />
+			</section>
+		</main>
+	);
+}
