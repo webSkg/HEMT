@@ -35,15 +35,26 @@ export async function POST(request: NextRequest) {
   const parsed = schema.safeParse(await request.json().catch(()=>null));
   if (!parsed.success) return NextResponse.json({ error:"Invalid gallery details", fields:parsed.error.flatten() }, { status:400 });
   try {
-    const { items, ...galleryData } = parsed.data;
-    const gallery = await prisma.gallery.create({ data:{...galleryData,description:galleryData.description||null}, include:{items:true} });
-    if (items.length) {
-      await prisma.galleryItem.createMany({ data:items.map(item=>({ ...item, galleryId:gallery.id, causeId:item.causeId||null })) });
-    }
-    return NextResponse.json(await prisma.gallery.findUnique({ where:{id:gallery.id}, include:{items:{where:{deletedAt:null},orderBy:{sortOrder:"asc"}}} }), { status:201 });
+    const { title, slug, description, publishStatus, items } = parsed.data;
+    const gallery = await prisma.gallery.create({
+      data: {
+        title, slug, description: description || null, publishStatus,
+        items: {
+          create: items.map(({ title, url, thumbnailUrl, altText, type, causeId, sortOrder }) => ({
+            title, url, thumbnailUrl, altText, type, sortOrder, causeId: causeId || null,
+          })),
+        },
+      },
+      include: { items: { orderBy: { sortOrder: "asc" } } },
+    });
+    return NextResponse.json(gallery, { status: 201 });
   } catch (error) {
-    console.error(error);
-    return NextResponse.json({ error:"Unable to save gallery. The slug may already exist." }, { status:409 });
+    const code = error instanceof Error && "code" in error ? error.code : undefined;
+    if (code === "P2002") {
+      return NextResponse.json({ error: "That gallery slug is already in use. Choose a different slug." }, { status: 409 });
+    }
+    console.error("Gallery creation failed", code ?? (error instanceof Error ? error.name : "unknown"));
+    return NextResponse.json({ error: "Unable to save gallery. Please try again." }, { status: 500 });
   }
 }
 

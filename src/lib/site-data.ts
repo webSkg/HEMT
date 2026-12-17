@@ -1,13 +1,20 @@
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export async function getPublishedCauses() {
+  await connection();
   try {
     return await prisma.cause.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
       orderBy: { createdAt: "desc" },
     });
-  } catch {
-    return [];
+  } catch (error) {
+    console.error("Published causes query failed", {
+      code: error instanceof Error
+        ? ("code" in error && error.code) || ("errorCode" in error && error.errorCode) || error.name
+        : "unknown",
+    });
+    return null;
   }
 }
 
