@@ -3,22 +3,29 @@ import { PrismaClient } from "@prisma/client";
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function getDatasourceUrl() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) return undefined;
+  const connectionStrings = [process.env.DATABASE_URL, process.env.POSTGRES_PRISMA_URL]
+    .filter((value): value is string => Boolean(value));
+  let fallbackUrl = connectionStrings[0];
 
-  try {
-    const url = new URL(connectionString);
-    if (url.port !== "6543") return connectionString;
+  for (const connectionString of connectionStrings) {
+    try {
+      const url = new URL(connectionString);
+      if (!["postgres:", "postgresql:"].includes(url.protocol)) continue;
+      fallbackUrl ??= connectionString;
+      if (url.port !== "6543") continue;
 
-    url.searchParams.set("pgbouncer", "true");
-    if (!url.searchParams.has("connection_limit")) {
+      url.searchParams.set("pgbouncer", "true");
       url.searchParams.set("connection_limit", "1");
+      if (!url.searchParams.has("sslmode")) {
+        url.searchParams.set("sslmode", "require");
+      }
+      return url.toString();
+    } catch {
+      continue;
     }
-
-    return url.toString();
-  } catch {
-    return connectionString;
   }
+
+  return fallbackUrl;
 }
 
 export const prisma =
