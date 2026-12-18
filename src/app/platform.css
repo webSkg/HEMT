@@ -1313,3 +1313,208 @@ html,body{max-width:100%;overflow-x:hidden}
     grid-template-columns: 1fr;
   }
 }
+
+/* Mobile layout for homepage campaign cards */
+@media (max-width: 760px) {
+  .cause-section {
+    padding: 48px 16px;
+  }
+
+  .cause-section .section-heading-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .cause-section .section-heading-row h2 {
+    font-size: 34px;
+  }
+
+  .campaign-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .campaign-card {
+    min-width: 0;
+  }
+
+  .campaign-media {
+    height: 190px;
+  }
+
+  .campaign-body {
+    padding: 18px;
+  }
+
+  .campaign-body h3 {
+    font-size: 22px;
+  }
+
+  .campaign-body > p:not(.campaign-category) {
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
+  .campaign-donate {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* Mobile layout for "Give with clarity" steps */
+@media (max-width: 760px) {
+  .giving-steps {
+    padding: 48px 16px;
+  }
+
+  .giving-head {
+    margin-bottom: 24px;
+  }
+
+  .giving-head h2 {
+    font-size: 34px;
+  }
+
+  .giving-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .giving-grid article {
+    padding: 18px;
+  }
+
+  .giving-grid h3 {
+    margin-top: 14px;
+    font-size: 20px;
+  }
+
+  .giving-grid p {
+    margin-bottom: 0;
+  }
+}
+
+/* Mobile layout for "There is more than one way to help" actions */
+@media (max-width: 760px) {
+  .action-section {
+    padding: 48px 16px;
+  }
+
+  .action-section .section-heading-row {
+    margin-bottom: 22px;
+  }
+
+  .action-section h2 {
+    font-size: 34px;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .action-grid a {
+    min-height: 0;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .action-grid strong {
+    font-size: 21px;
+  }
+}
+
+/* Mobile layout for public footer */
+@media (max-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 16px;
+  }
+
+  .footer-logo {
+    width: 180px;
+    height: auto;
+  }
+
+  .footer-grid p {
+    max-width: none;
+    font-size: 13px;
+  }
+
+  .footer-grid h3,
+  .footer-grid h4 {
+    margin-top: 0;
+    margin-bottom: 6px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    text-align: left;
+  }
+}
+
+/* Preserve HEMT logo proportions across screen sizes */
+.public-logo,
+.footer-logo {
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: contain;
+}
+
+.public-logo {
+  max-width: 100%;
+}
+
+.footer-logo {
+  max-width: 100%;
+}
+
+@media (max-width: 1180px) {
+  .public-logo {
+    width: 210px;
+  }
+}
+
+@media (max-width: 980px) {
+  .public-logo {
+    width: 180px;
+  }
+}
+
+@media (max-width: 760px) {
+  .public-logo {
+    width: 155px;
+    max-width: calc(100vw - 84px);
+  }
+
+  .footer-logo {
+    width: 180px;
+  }
+}
+
+/* Footer layout: stack grid above bottom bar instead of inheriting global footer flex row */
+footer.public-footer {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+.footer-bottom {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  justify-content: flex-start;
+}
+
+@media (max-width: 760px) {
+  .footer-bottom {
+    padding: 16px;
+    text-align: left;
+  }
+}
