@@ -12,6 +12,7 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
   const [uploading,setUploading]=useState(false);
   const [message,setMessage]=useState("");
   const documentInput=useRef<HTMLInputElement>(null);
+  const causeImageInput=useRef<HTMLInputElement>(null);
 
   const labels={causes:"Cause",programs:"Program",events:"Event",resources:"Resource"};
   function startNew(){setEditing(defaultRecord(kind));setOpen(true);setMessage("");}
@@ -20,6 +21,12 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
     setUploading(true);setMessage("");const form=new FormData();form.append("file",file);form.append("altText",String(editing?.title||file.name));
     const response=await fetch("/api/admin/media/upload-public",{method:"POST",body:form});const result=await response.json().catch(()=>null);
     if(response.ok&&result?.media?.secureUrl)setEditing(current=>current?{...current,documentUrl:result.media.secureUrl}:current);else setMessage(result?.error||"Document upload failed.");setUploading(false);
+  }
+
+  async function uploadCauseImage(file:File){
+    setUploading(true);setMessage("");const form=new FormData();form.append("file",file);form.append("altText",String(editing?.title||file.name));
+    const response=await fetch("/api/admin/media/upload-public",{method:"POST",body:form});const result=await response.json().catch(()=>null);
+    if(response.ok&&result?.media?.secureUrl)setEditing(current=>current?{...current,featuredImage:result.media.secureUrl}:current);else setMessage(result?.error||"Cause photo upload failed.");setUploading(false);
   }
 
   async function save(event:React.FormEvent){event.preventDefault();if(!editing)return;setBusy(true);setMessage("");
@@ -70,6 +77,7 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
       </div>
       <label>Description<textarea value={String(editing.description||editing.excerpt||"")} onChange={e=>setEditing({...editing,description:e.target.value,excerpt:e.target.value})} required={kind!=="resources"}/></label>
       <label>Full content<textarea className="cms-content" value={String(editing.content||"")} onChange={e=>setEditing({...editing,content:e.target.value})}/></label>
+      {kind=== "causes"&&<div className="cause-photo-upload"><input ref={causeImageInput} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const file=e.target.files?.[0];if(file)void uploadCauseImage(file);e.currentTarget.value="";}}/><button type="button" className="cms-button" onClick={()=>causeImageInput.current?.click()} disabled={uploading}>{uploading?"Uploading…":editing.featuredImage?"Replace cause photo":"Upload cause photo"}</button>{typeof editing.featuredImage=== "string"&&editing.featuredImage&&<img src={editing.featuredImage} alt="Cause preview"/>}</div>}
       {message&&<p className="admin-error">{message}</p>}
       <div className="cms-actions"><button type="submit" className="button-primary" disabled={busy||uploading}>{busy?"Saving…":"Save"}</button><button type="button" className="cms-button secondary" onClick={()=>setOpen(false)}>Cancel</button></div>
     </form>}
@@ -77,7 +85,7 @@ export default function CmsManager({kind,records,onChanged}:{kind:Kind;records:R
   </div>;
 }
 
-function defaultRecord(kind:Kind):RecordItem{return {id:"",title:"",slug:"",description:"",publishStatus:"PUBLISHED",...(kind==="causes"?{status:"ACTIVE",targetAmount:500000}:kind==="events"?{status:"UPCOMING",startAt:"",location:"",registrationUrl:""}:kind==="resources"?{type:"NGO_DOCUMENT",excerpt:"",documentUrl:""}:{location:"",objectives:"",activities:"",outcomes:""})};}
+function defaultRecord(kind:Kind):RecordItem{return {id:"",title:"",slug:"",description:"",publishStatus:"PUBLISHED",...(kind=== "causes"?{status:"ACTIVE",targetAmount:500000,featuredImage:null}:kind=== "events"?{status:"UPCOMING",startAt:"",location:"",registrationUrl:""}:kind=== "resources"?{type:"NGO_DOCUMENT",excerpt:"",documentUrl:""}:{location:"",objectives:"",activities:"",outcomes:""})};}
 function normalize(kind:Kind,payload:Record<string,unknown>){
   if(kind=== "resources") payload.description=payload.description||payload.excerpt||"";
   if(kind=== "causes") {

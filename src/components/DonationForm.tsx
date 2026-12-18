@@ -27,7 +27,7 @@ const BANK_DETAILS = [
   ["Branch", "NEW DELHI - IP EXTENSION"],
 ] as const;
 
-export default function DonationForm({ causes = [] }: { causes?: DonationCause[] }) {
+export default function DonationForm({ causes = [], initialCauseId = "" }: { causes?: DonationCause[]; initialCauseId?: string }) {
   const router = useRouter();
   const [amount,setAmount] = useState(1000);
   const [customAmount,setCustomAmount] = useState("");
@@ -39,7 +39,7 @@ export default function DonationForm({ causes = [] }: { causes?: DonationCause[]
   const [consent,setConsent] = useState(false);
   const [message,setMessage] = useState("");
   const [loading,setLoading] = useState(false);
-  const [causeId,setCauseId] = useState("");
+  const [causeId,setCauseId] = useState(initialCauseId);
   const [pan,setPan] = useState("");
   const [paymentMode,setPaymentMode] = useState<PaymentMode>("RAZORPAY");
   const [manualDonation,setManualDonation] = useState<ManualDonation|null>(null);

@@ -99,6 +99,7 @@ export default async function Home() {
 								return (
 									<article className="campaign-card" key={cause.id}>
 										<div className="campaign-media">
+											{typeof cause.featuredImage === "string" && cause.featuredImage ? <img src={cause.featuredImage} alt={cause.title} /> : null}
 											<span>{cause.status}</span>
 										</div>
 										<div className="campaign-body">
@@ -116,7 +117,7 @@ export default async function Home() {
 												<span style={{ width: `${progress}%` }} />
 											</div>
 											<Link
-												href={`/causes/${cause.slug}`}
+												href={`/donate?cause=${cause.id}`}
 												className="campaign-donate"
 											>
 												Support this cause

@@ -4,15 +4,24 @@ import { prisma } from "@/lib/prisma";
 export async function getPublishedCauses() {
   await connection();
   try {
-    return await prisma.cause.findMany({
+    const causes = await prisma.cause.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
       orderBy: { createdAt: "desc" },
     });
+    return await Promise.all(
+      causes.map(async (cause) => ({
+        ...cause,
+        raisedAmount: await getCauseRaisedAmount(cause.id, cause.raisedAmount),
+      }))
+    );
   } catch (error) {
     console.error("Published causes query failed", {
-      code: error instanceof Error
-        ? ("code" in error && error.code) || ("errorCode" in error && error.errorCode) || error.name
-        : "unknown",
+      code:
+        error instanceof Error
+          ? ("code" in error && error.code) ||
+            ("errorCode" in error && error.errorCode) ||
+            error.name
+          : "unknown",
     });
     return null;
   }
@@ -52,4 +61,13 @@ export async function getPublishedResources() {
   } catch {
     return [];
   }
+}
+
+export async function getCauseRaisedAmount(causeId: string, baselineAmount: unknown = 0) {
+  const baseline = Number(baselineAmount || 0);
+  const paid = await prisma.donation.aggregate({
+    where: { causeId, status: "PAID", deletedAt: null },
+    _sum: { amountPaise: true },
+  });
+  return baseline + (paid._sum.amountPaise || 0) / 100;
 }

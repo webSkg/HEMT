@@ -4,8 +4,10 @@ import { Landmark, Users, LockKeyhole, Globe2 } from "lucide-react";
 import "./donate.css";
 
 
-export default async function DonatePage() {
+export default async function DonatePage({ searchParams }: { searchParams: Promise<{ cause?: string }> }) {
+  const params = await searchParams;
   const causes = await getPublishedCauses();
+  const initialCauseId = causes?.some((cause) => cause.id === params.cause) ? params.cause ?? "" : "";
 
   return (
     <main className="donate-page">
@@ -34,7 +36,7 @@ export default async function DonatePage() {
           </div>
 
           {!causes && <p role="alert">Individual causes could not be loaded. Refresh the page to try again or donate to all causes.</p>}
-          <DonationForm causes={(causes ?? []).map((cause)=>({id:cause.id,title:cause.title}))}/>
+          <DonationForm causes={(causes ?? []).map((cause)=>({id:cause.id,title:cause.title}))} initialCauseId={initialCauseId}/>
         </div>
       </section>
     </main>
