@@ -2,20 +2,30 @@ import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { encryptDonorPan, PanEncryptionConfigError } from "@/lib/donor-pan";
 
 const schema = z.object({
   name: z.string().trim().min(1).max(100).optional().default("HEMT Donor"),
   email: z.email().optional(),
   phone: z.string().trim().max(30).optional(),
-  amount: z.number().int().min(100).max(10000000),
+  amount: z.number().int().min(1).max(10000000),
   causeId: z.string().optional(),
   anonymous: z.boolean().optional(),
   dedication: z.string().trim().max(500).optional(),
+  pan: z.string().trim().optional(),
 });
 
 export async function POST(request: NextRequest) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid donation details", fields: parsed.error.flatten() }, { status: 400 });
+
+  let panFields;
+  try {
+    panFields = encryptDonorPan(parsed.data.pan);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Invalid PAN details.";
+    return NextResponse.json({ error: message }, { status: error instanceof PanEncryptionConfigError ? 503 : 400 });
+  }
 
   const missingKeys = !process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_ID.includes("replace") || process.env.RAZORPAY_KEY_SECRET.includes("replace");
   if (missingKeys) {
@@ -56,6 +66,8 @@ export async function POST(request: NextRequest) {
           currency: "INR",
           status: "PENDING",
           razorpayOrderId: order.id,
+          paymentMode: "RAZORPAY",
+          ...(panFields ?? {}),
         },
       });
     });

@@ -35,6 +35,12 @@ enum DonationStatus {
   CANCELLED
 }
 
+enum DonationMode {
+  RAZORPAY
+  UPI_QR
+  BANK_TRANSFER
+}
+
 enum EventStatus {
   UPCOMING
   ONGOING
@@ -305,6 +311,12 @@ model Donation {
   razorpayOrderId   String?        @unique
   razorpayPaymentId String?        @unique
   razorpaySignature String?
+  paymentMode       DonationMode   @default(RAZORPAY)
+  paymentReference  String?
+  donorPanEncrypted String?
+  donorPanIv        String?
+  donorPanTag       String?
+  donorPanLast4     String?
   failureReason     String?
   receiptNumber     String?        @unique
   deletedAt         DateTime?
@@ -315,6 +327,7 @@ model Donation {
   @@index([status, createdAt])
   @@index([donorEmail])
   @@index([causeId, status])
+  @@index([paymentMode, status, createdAt])
 }
 
 model Payment {

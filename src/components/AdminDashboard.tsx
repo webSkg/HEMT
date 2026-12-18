@@ -6,7 +6,7 @@ import GalleryManager from "./GalleryManager";
 import TeamManager from "./TeamManager";
 import SuccessStoriesManager from "./SuccessStoriesManager";
 
-type Donation = { id:string; name:string; email:string; amount:number; program:string; status:string; date:string };
+type Donation = { id:string; name:string; email:string|null; amount:number; program:string; status:string; paymentMode:"RAZORPAY"|"UPI_QR"|"BANK_TRANSFER"; reference:string; paymentReference:string|null; panLast4:string|null; date:string };
 type Content = {
   home: Record<string,string>;
   programs: Array<{title:string;text:string;detail:string}>;
@@ -245,7 +245,7 @@ function DonationTable({ donations, onChanged }: { donations: Donation[]; onChan
     }
   }
 
-  return <div className="table-wrap"><table><thead><tr><th>Donor</th><th>Program</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>{donations.map(d => <tr key={d.id}><td><strong>{d.name}</strong><small>{d.email}</small></td><td>{d.program}</td><td>₹{d.amount.toLocaleString("en-IN")}</td><td><select className="cms-status-select" value={d.status} onChange={e=>updateStatus(d.id,e.target.value)}><option>PENDING</option><option>PAID</option><option>FAILED</option><option>REFUNDED</option><option>CANCELLED</option></select></td><td>{d.date}</td><td><button type="button" className="cms-button danger" onClick={()=>remove(d.id)}>Delete</button></td></tr>)}</tbody></table></div>;
+  return <><p className="donation-reconcile-note">UPI QR and bank-transfer donations remain pending until finance verifies the credit in the bank statement. Only then mark them as PAID.</p><div className="table-wrap"><table><thead><tr><th>Donor / reference</th><th>Payment mode</th><th>UTR / bank reference</th><th>PAN</th><th>Program</th><th>Amount</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody>{donations.map(d => <tr key={d.id}><td><strong>{d.name}</strong><small>{d.email||"No email supplied"} · {d.reference}</small></td><td>{d.paymentMode==="UPI_QR"?"UPI QR":d.paymentMode==="BANK_TRANSFER"?"Bank transfer":"Razorpay"}</td><td>{d.paymentReference||"—"}</td><td>{d.panLast4?`••••••${d.panLast4}`:"—"}</td><td>{d.program}</td><td>₹{d.amount.toLocaleString("en-IN")}</td><td><select className="cms-status-select" value={d.status} onChange={e=>updateStatus(d.id,e.target.value)}><option>PENDING</option><option>PAID</option><option>FAILED</option><option>REFUNDED</option><option>CANCELLED</option></select></td><td>{d.date}</td><td><button type="button" className="cms-button danger" onClick={()=>remove(d.id)}>Delete</button></td></tr>)}</tbody></table></div></>;
 }
 
 function MessageTable({messages,onChanged}:{messages:Array<{id:string;name:string;email:string;subject:string|null;message:string;status:string}>;onChanged:()=>void}){

@@ -16,6 +16,10 @@ export async function GET(request: NextRequest) {
     amount:donation.amountPaise / 100,
     program:donation.cause?.title || "General",
     status:donation.status,
+    paymentMode:donation.paymentMode,
+    reference:`HEMT-${donation.id.slice(-8).toUpperCase()}`,
+    paymentReference:donation.paymentReference,
+    panLast4:donation.donorPanLast4,
     date:donation.createdAt.toISOString().slice(0,10),
   })));
 }

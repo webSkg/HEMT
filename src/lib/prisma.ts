@@ -3,6 +3,16 @@ import { PrismaClient } from "@prisma/client";
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 function getDatasourceUrl() {
+  const directUrl = process.env.DIRECT_URL?.trim();
+  if (directUrl) {
+    try {
+      const url = new URL(directUrl);
+      if (["postgres:", "postgresql:"].includes(url.protocol)) return url.toString();
+    } catch {
+      // Fall through to the configured application database URL.
+    }
+  }
+
   const connectionStrings = [process.env.DATABASE_URL, process.env.POSTGRES_PRISMA_URL]
     .filter((value): value is string => Boolean(value));
   let fallbackUrl = connectionStrings[0];

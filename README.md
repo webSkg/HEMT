@@ -54,7 +54,13 @@ Every `/admin/*` page and `/api/admin/*` endpoint requires server-side JWT authe
 
 ## Donation Payments
 
-The server creates Razorpay orders and stores pending orders in PostgreSQL. The frontend must not mark donations paid. Payment signatures are verified at `/api/donations/verify`, and Razorpay webhooks must target `/api/razorpay/webhook` with `RAZORPAY_WEBHOOK_SECRET` configured.
+Donors can pay through Razorpay, a dynamic UPI QR using HEMT's configured UPI ID, or direct bank transfer. Manual UPI/bank donations are recorded as `PENDING`; finance staff must verify the actual bank credit before changing a record to `PAID` or issuing a receipt. Donors can submit a UTR/reference to help reconcile the payment.
+
+Razorpay orders are also stored as pending. The frontend must not mark gateway donations paid. Payment signatures are verified at `/api/donations/verify`, and Razorpay webhooks must target `/api/razorpay/webhook` with `RAZORPAY_WEBHOOK_SECRET` configured.
+
+PAN is optional. If collected, it is encrypted with AES-256-GCM before database storage; the admin API only returns the final four characters. Set a unique `DONOR_PAN_ENCRYPTION_KEY` containing 64 hex characters (32 random bytes) in the server environment, such as Vercel Project Settings → Environment Variables. Keep backups securely; PAN values cannot be decrypted without this key. Do not put this key in a `NEXT_PUBLIC_*` variable or commit it.
+
+Manual donations use the `DonationMode` migration. Apply database migrations before deploying code that uses it (`npm run prisma:migrate`).
 
 ## Media and Documents
 
