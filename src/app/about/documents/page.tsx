@@ -1,7 +1,9 @@
+import { connection } from "next/server";
 import PageHero from "@/components/PageHero";
 import { prisma } from "@/lib/prisma";
 
 export default async function DocumentsPage() {
+  await connection();
   const documents = await prisma.resource.findMany({
     where: {
       type: "NGO_DOCUMENT",

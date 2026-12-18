@@ -66,7 +66,7 @@ export default function ContactPage() {
               <h3>Connect With Us Online</h3>
               <p>Follow HEMT for community updates and programme progress.</p>
               <div>
-                <a href="#" aria-label="Facebook">
+                <a href="https://www.facebook.com/share/1Cb7U4nKUJ/" target="_blank" rel="noreferrer" aria-label="Facebook">
                   f
                 </a>
                 <a href="#" aria-label="Instagram">
