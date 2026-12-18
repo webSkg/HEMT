@@ -1,8 +1,11 @@
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 type TeamDirectoryProps = { group: "TEAM" | "BOARD" };
 
 export default async function TeamDirectory({ group }: TeamDirectoryProps) {
+  await connection();
+
   let members: Array<{ id: string; name: string; role: string; description: string; imageUrl: string | null }> = [];
   try {
     members = await prisma.teamMember.findMany({

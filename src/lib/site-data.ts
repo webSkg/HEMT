@@ -19,6 +19,7 @@ export async function getPublishedCauses() {
 }
 
 export async function getPublishedPrograms() {
+  await connection();
   try {
     return await prisma.program.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
@@ -30,6 +31,7 @@ export async function getPublishedPrograms() {
 }
 
 export async function getPublishedEvents() {
+  await connection();
   try {
     return await prisma.event.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
@@ -41,6 +43,7 @@ export async function getPublishedEvents() {
 }
 
 export async function getPublishedResources() {
+  await connection();
   try {
     return await prisma.resource.findMany({
       where: { publishStatus: "PUBLISHED", deletedAt: null },
