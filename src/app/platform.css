@@ -1518,3 +1518,188 @@ footer.public-footer {
     text-align: left;
   }
 }
+
+/* Mobile layout polish for inner pages and shared sections */
+@media (max-width: 760px) {
+  .page-hero {
+    padding: 48px 16px 40px;
+  }
+
+  .page-hero h1 {
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .page-hero-description {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-premium h1 {
+    font-size: 40px;
+    line-height: 1.03;
+  }
+
+  .content-section {
+    padding: 44px 16px;
+  }
+
+  .card-grid {
+    gap: 14px;
+  }
+
+  .content-card {
+    padding: 20px 18px;
+    border-radius: 14px;
+  }
+
+  .content-card h2 {
+    font-size: 23px;
+  }
+
+  .cause-card-body {
+    padding: 18px;
+  }
+
+  .impact-band {
+    padding: 48px 16px;
+  }
+
+  .impact-band h2 {
+    font-size: 32px;
+  }
+
+  .impact-band-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .faq-section {
+    padding: 28px 16px 56px;
+    gap: 20px;
+  }
+
+  .faq-section h2 {
+    font-size: 32px;
+  }
+
+  .stats-grid {
+    padding: 20px 16px;
+  }
+
+  .stat-item strong {
+    font-size: 30px;
+  }
+
+  .hero-visual-card {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    min-width: 0;
+  }
+
+  .supporter-card {
+    padding: 18px;
+  }
+
+  .success-story-copy {
+    padding: 16px;
+  }
+
+  .document-open {
+    width: 100%;
+  }
+
+  .gallery-lightbox {
+    padding: 16px;
+  }
+
+  .gallery-lightbox-close {
+    top: -12px;
+    right: 0;
+    width: 38px;
+    height: 38px;
+  }
+
+  .gallery-lightbox-caption {
+    font-size: 15px;
+  }
+
+  .public-nav.open {
+    top: 98px;
+    max-height: calc(100vh - 110px);
+  }
+}
+
+/* Mobile layout for the admin dashboard */
+@media (max-width: 900px) {
+  .dashboard-shell,
+  .sidebar-collapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-shell aside {
+    min-height: 0;
+    padding: 16px 14px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dashboard-brand {
+    width: 100%;
+    height: auto;
+    margin-bottom: 4px;
+    padding-bottom: 10px;
+  }
+
+  .dashboard-shell aside button,
+  .sidebar-collapsed aside button:not(.sidebar-toggle) {
+    width: auto;
+    padding: 9px 11px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .sidebar-collapsed .dashboard-brand strong,
+  .sidebar-collapsed .nav-label {
+    display: inline;
+  }
+
+  .sidebar-toggle {
+    display: none;
+  }
+
+  .dashboard-content {
+    padding: 20px 14px;
+  }
+
+  .dashboard-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: 28px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-table-card,
+  .content-editor {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .admin-toast {
+    left: 12px;
+    right: 12px;
+    top: 12px;
+  }
+}
