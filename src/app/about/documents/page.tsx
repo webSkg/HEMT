@@ -4,16 +4,21 @@ import { prisma } from "@/lib/prisma";
 
 export default async function DocumentsPage() {
   await connection();
-  const documents = await prisma.resource.findMany({
-    where: {
-      type: "NGO_DOCUMENT",
-      publishStatus: "PUBLISHED",
-      deletedAt: null,
-      documentUrl: { not: null },
-    },
-    orderBy: { createdAt: "desc" },
-    select: { id: true, title: true, excerpt: true, documentUrl: true },
-  });
+  let documents: Array<{ id: string; title: string; excerpt: string | null; documentUrl: string | null }> = [];
+  try {
+    documents = await prisma.resource.findMany({
+      where: {
+        type: "NGO_DOCUMENT",
+        publishStatus: "PUBLISHED",
+        deletedAt: null,
+        documentUrl: { not: null },
+      },
+      orderBy: { createdAt: "desc" },
+      select: { id: true, title: true, excerpt: true, documentUrl: true },
+    });
+  } catch {
+    documents = [];
+  }
 
   return (
     <main>

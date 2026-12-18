@@ -21,7 +21,7 @@ function getDatasourceUrl() {
     }
   }
 
-  return connectionStrings[0] ?? process.env.DIRECT_URL;
+  return connectionStrings[0];
 }
 
 export const prisma =
